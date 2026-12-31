@@ -1,0 +1,6 @@
+mortalite-en-assurance.txt
+alea-en-assurance.txt
+assurance-databricks.txt
+pricing-call.txt
+sinistres-sas.txt
+street-photography-analytics.txt

@@ -1,0 +1,43 @@
+Titre : Analyse de sinistres d’assurance en SAS
+Catégorie : Projet
+Image : dominos.jpg
+Description de l’image : Une chaîne de dominos qui tombent, arrêtée par un domino orange resté debout
+Résumé : Un projet de groupe pour prendre SAS en main : d’un fichier brut de sinistres à des indicateurs d’assurance.
+---
+Le but de ce projet était d’apprendre à manipuler SAS sur un cas d’assurance : prendre un fichier brut de sinistres, le nettoyer, puis en tirer des indicateurs.
+
+Il a été réalisé en groupe, dans le cadre de ma formation en actuariat. Les données sont pédagogiques et ne sont pas publiées.
+
+## Les étapes
+
+![Les étapes : données brutes, nettoyage, variables, indicateurs, synthèse](sas-etapes.svg)
+
+## Deux extraits du code
+
+La provision nette est ce qu’il reste à payer sur un sinistre, une fois les paiements et les recours déduits. Elle ne descend jamais sous zéro.
+
+```
+PROV_SINISTRE = sum(COUT_SIN, -PMT_SIN);
+PROV_SINISTRE_NETTE = max(0, sum(PROV_SINISTRE, -REC_SIN));
+```
+
+L’ancienneté compte les années complètes entre le sinistre et la date de rendu. Elle sert ensuite à classer les sinistres en deux tranches.
+
+```
+ANCIENNETE = intck('year', DATE_SIN, DATE_RENDU, 'c');
+if ANCIENNETE < 4 then TRANCHE_ANC = "Moins de 4 ans";
+else                   TRANCHE_ANC = "4 ans et plus";
+```
+
+## SAS en pratique
+
+- **Importer et nettoyer** : lire un CSV et convertir du texte en nombres et en dates, avec l’étape DATA.
+- **Contrôler** : repérer les valeurs manquantes ou étranges, avec PROC MEANS et PROC FREQ.
+- **Résumer** : calculer des moyennes et des totaux par garantie et par branche, avec PROC SUMMARY.
+- **Classer** : isoler les sinistres de plus de 2 500 € et les trier, avec PROC SORT.
+
+## Ce que j’en retiens
+
+Construire une chaîne complète, de la donnée brute à la synthèse, et documenter le travail pour qu’une autre personne puisse le relire.
+
+[Voir le code sur GitHub](https://github.com/agbogbe2023456/projet-sas-sinistres-assurance)

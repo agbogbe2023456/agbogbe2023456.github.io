@@ -1,0 +1,6 @@
+Titre : Mes *certifications*
+Note : Des simulations professionnelles suivies en ligne sur Forage. Ce sont des missions fictives, avec un certificat à la fin.
+---
+Oct. 2026 | Data Science | Simulation BCG X, via Forage | Explorer et nettoyer des données clients, créer des variables, puis construire un modèle qui repère les clients prêts à partir. | certificat-data-science.png
+Avr. 2026 | Markets Quantitative Analysis | Simulation Citi, via Forage | Estimer des prix sur le marché du café, étudier la couverture et la gestion des risques. | certificat-markets-quantitative-analysis.png
+Déc. 2025 | Actuarial Analyst | Simulation AIG, via Forage | Étudier un cas de responsabilité civile maritime : provisions, fréquence et sévérité des sinistres. | certificat-actuarial-analyst.png

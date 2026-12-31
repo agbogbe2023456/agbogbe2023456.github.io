@@ -1,0 +1,28 @@
+Nom : Maimeur
+Titre : L’actuariat d’un côté,
+Titre en italique : la photographie de l’autre.
+Introduction :
+Recherche : Disponible pour un stage en data science actuarielle, finance quantitative ou risk analytics
+Détails de la recherche : 6 mois, à partir d’avril 2027
+Portrait : portrait.jpg
+Phrase : Mesurer le risque, cadrer la lumière.
+E-mail : agbogbe2023456 (arobase) gmail (point) com
+LinkedIn : https://www.linkedin.com/in/maimeur-kossi-agbogbe-0a04b5207
+Localisation : Rouen, France
+CV : CV-Maimeur-Agbogbe.pdf
+Image du CV : cv.png
+Image des projets : lac.jpg
+Note des projets :
+Note des photos : Je photographie les gens de près, dans leurs moments calmes.
+Note des réflexions : Des textes personnels, à part de mes projets.
+Bas de page :
+---
+Je suis en deuxième année de master Actuariat et Ingénierie Mathématique Appliquées à l’Assurance et à la Finance (AIMAF), à l’Université de Rouen. Je m’intéresse autant à l’assurance qu’à la finance de marché, avec un point commun : la ***mesure du risque***.
+
+Côté marchés, j’ai travaillé sur le prix d’une option par simulation Monte Carlo, puis sur la couverture et la gestion des risques dans une simulation de Citi, suivie via Forage.
+
+Mon portfolio rassemble des projets en finance quantitative, data science et modélisation mathématique, appliqués à l’assurance vie et non-vie : tarification, prévoyance, retraite, Solvabilité II et IFRS 17.
+
+Comme outils, j’utilise ***SAS, SQL, Python, R, Microsoft Office, Databricks et GitHub***, et d’autres outils en développement, comme ***VBA et Power BI***.
+
+Je suis disponible pour un ***stage de 6 mois à partir d’avril 2027***. À côté des études, je fais de la photographie.

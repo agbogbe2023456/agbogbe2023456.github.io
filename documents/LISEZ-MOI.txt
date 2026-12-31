@@ -1,0 +1,1 @@
+Dépose ton CV en PDF dans ce dossier, puis écris son nom exact à la ligne « CV » de contenu/profil.txt (exemple : cv.pdf).

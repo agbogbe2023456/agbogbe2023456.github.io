@@ -1,0 +1,27 @@
+Titre : Données d’assurance automobile avec Databricks
+Résumé : Contrôler deux bases fictives, risques et sinistres, puis les réunir en SQL dans une table prête pour l’analyse actuarielle.
+Outils : Databricks, SQL, Excel
+Image : databricks-jointure.svg
+Légende : Deux bases réunies en une table
+Lien : #article-assurance-databricks
+---
+Titre : Le prix d’une option, par simulation
+Résumé : Un projet en binôme : estimer le prix d’un call européen par simulation en Python, puis le comparer à la formule de Black-Scholes.
+Outils : Python, projet en binôme
+Image : pricing-trajectoires.jpg
+Légende : Trajectoires simulées du prix d’un actif
+Lien : #article-pricing-call
+---
+Titre : Analyse de sinistres d’assurance en SAS
+Résumé : Un projet de groupe pour prendre SAS en main : d’un fichier brut de sinistres à des indicateurs d’assurance.
+Outils : SAS, projet de groupe
+Image : dominos.jpg
+Légende : Image d’illustration
+Lien : #article-sinistres-sas
+---
+Titre : Street Photography Analytics
+Résumé : Un tableau de bord Power BI pour explorer une pratique photo : quoi, où, et à quel moment de la journée.
+Outils : Excel, Power BI
+Image : projet-street-photo.svg
+Légende : Nombre de photos par catégorie
+Lien : #article-street-photography-analytics

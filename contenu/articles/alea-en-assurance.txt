@@ -1,0 +1,18 @@
+Titre : L’aléa en assurance
+Catégorie : L’actuariat en 1 minute
+Date : Décembre 2026
+Image : alea-en-assurance.jpg
+Format de l’image : entière
+Description de l’image : Affiche en noir et blanc : une serveuse pose un café sur une table. Texte : L’aléa en assurance, un événement incertain dont la survenue et le coût ne sont pas connus à l’avance.
+Source de l’image : Image générée par IA
+Résumé : Une serveuse pose un café sur la table. Il peut se renverser, ou pas. Personne ne le sait à l’avance.
+---
+Une serveuse pose un café sur la table. Il peut se renverser, ou pas. Personne ne le sait à l’avance.
+
+L’aléa, c’est ça : un événement incertain.
+
+Demain, je sors ma voiture. Est-ce que j’aurai un accident ? Je n’en sais rien.
+
+C’est pour cela que l’assurance existe. Si je savais que je n’aurai jamais d’accident, je n’aurais pas besoin d’être couvert. Et si l’accident était certain, aucun assureur ne voudrait le prendre en charge. Sans aléa, il n’y a pas d’assurance.
+
+Alors, que fait l’actuaire ? Il ne devine pas l’avenir. Il ne peut pas dire si moi, demain, j’aurai un accident. Mais en observant des milliers de conducteurs, il peut estimer combien en auront un dans l’année, et à peu près combien cela coûtera. C’est à partir de là qu’il calcule un prix.

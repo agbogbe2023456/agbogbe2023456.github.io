@@ -1,0 +1,22 @@
+Titre : La mortalité en assurance
+Catégorie : L’actuariat en 1 minute
+Date : Décembre 2026
+Image : mortalite-en-assurance.jpg
+Format de l’image : entière
+Description de l’image : Affiche : un vieil homme assis sur un banc face au soleil couchant, avec une courbe de survie. Texte : La mortalité en assurance, le risque de décès dans une population, modélisé par une probabilité.
+Source de l’image : Image générée par IA
+Résumé : Un vieil homme est assis sur un banc, face au soleil qui se couche. Combien de couchers de soleil verra-t-il encore ? Personne ne peut le dire.
+---
+Un vieil homme est assis sur un banc, face au soleil qui se couche. Combien de couchers de soleil verra-t-il encore ? Personne ne peut le dire.
+
+Pour un accident, on ne sait pas s’il arrivera. Pour la mort, on sait qu’elle arrivera, mais on ne sait pas quand.
+
+L’actuaire ne prédit pas la date pour cet homme. Il regarde toute une population, et il se demande : quelle est la chance d’être encore en vie à un certain âge ?
+
+$ S(t) = P(T > t)
+
+T, c’est l’âge au décès, inconnu à l’avance. S(t), c’est la probabilité de vivre au-delà de l’âge t.
+
+En France métropolitaine, avec la mortalité des années 2020 à 2022, environ 58 hommes sur 100 et 76 femmes sur 100 atteignent 80 ans.
+
+[Source : Insee, table de mortalité 2020-2022, France métropolitaine](https://www.insee.fr/fr/statistiques/8560675)

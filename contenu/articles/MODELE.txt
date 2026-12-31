@@ -1,0 +1,20 @@
+Titre : Le titre de ton article
+Catégorie : Photographie
+Image : immeuble.jpg
+Description de l’image : Ce que l’on voit sur la photo
+Résumé : Une ou deux phrases qui donnent envie de lire.
+---
+Ton premier paragraphe. Laisse une ligne vide entre deux paragraphes.
+
+## Un sous-titre
+
+Un mot en **gras**, un mot en *italique*, un [lien vers un site](https://www.exemple.fr).
+
+- un premier point
+- un deuxième point
+
+![Ce que l’on voit sur la photo](plage-voilee.jpg)
+
+```
+Un extrait de code se place entre deux lignes de trois accents graves.
+```

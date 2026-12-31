@@ -1,0 +1,39 @@
+Titre : Street Photography Analytics
+Catégorie : Projet
+Image : street-photo-mains.jpg
+Description de l’image : Des mains croisées, une montre au poignet, en noir et blanc
+Résumé : Un tableau de bord Power BI pour explorer une pratique photo : quoi, où, et à quel moment de la journée.
+---
+La photographie de rue produit beaucoup d’images, mais peu de recul. J’ai voulu voir ce qu’un outil d’analyse pouvait en dire.
+
+## Les questions
+
+- Quelle catégorie de photos revient le plus ?
+- Dans quelle ville l’activité est-elle la plus forte ?
+- Les portraits montrent-ils plus d’hommes ou de femmes ?
+- Qu’est-ce qui change selon le moment de la journée ?
+
+## La méthode
+
+J’ai travaillé sur un fichier Excel de 350 lignes : date, ville, moment de la journée, catégorie, sexe, tranche d’âge et nombre de photos.
+
+Dans Power BI, trois graphiques répondent aux questions, et un filtre permet de passer du matin à la nuit.
+
+![Tableau de bord Power BI, filtré ici sur le matin](street-photo-tableau.png)
+
+## Ce que montre le tableau
+
+![Nombre de photos par catégorie : nature 1 954, street photo 1 540, portrait 1 018, couple 587](street-photo-categories.svg)
+
+![Nombre de photos par ville : Rouen 1 241, Lille 1 200, Caen 957, Paris 852, Le Havre 849](street-photo-villes.svg)
+
+- La nature arrive en tête, avec 1 954 photos sur 5 099.
+- Rouen devance Lille de peu : 1 241 photos contre 1 200.
+- Les portraits comptent 577 photos de femmes et 441 d’hommes.
+- Le matin, la nature représente 47 % des photos, contre 38 % sur l’ensemble.
+
+## Ce que j’en retiens
+
+Ce projet m’a permis d’utiliser mon domaine, les statistiques et l’analyse de données, ailleurs que dans le risque.
+
+[Voir le projet sur GitHub](https://github.com/agbogbe2023456/street-photography-analytics)

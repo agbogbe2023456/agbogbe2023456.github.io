@@ -1,0 +1,18 @@
+## Noir et blanc
+costume.jpg | Un homme en costume clair ajuste son col | accueil
+gratitude-1.jpg | Deux mains croisées, une montre au poignet | duo
+gratitude-2.jpg | Des mains tiennent une veste claire | duo
+dos.jpg | Une femme de dos, longues tresses et tissu à motifs
+lunettes.jpg | Une femme aux lunettes, tête baissée
+for-life.jpg | Trois personnes dehors, regards ailleurs
+sac-a-dos.jpg | Un homme aux lunettes rondes, sac à dos
+immeuble.jpg | Un immeuble sous un ciel nuageux
+
+## Couleur
+rouge.jpg | Une femme de profil en haut rouge | accueil
+bob.jpg | Un homme au bob, au téléphone
+pull-bleu.jpg | Un homme au pull bleu devant une porte en bois
+fafa-neva.jpg | Un homme boit dans un parc
+infinity-love.jpg | Une femme se prend en photo avec son téléphone
+musee.jpg | Un homme pensif devant une vitrine, dans un musée à la lumière jaune
+plage-voilee.jpg | Une plage sous un ciel voilé | accueil

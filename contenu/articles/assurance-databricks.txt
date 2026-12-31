@@ -1,0 +1,47 @@
+Titre : Données d’assurance automobile avec Databricks
+Catégorie : Projet
+Image : databricks-jointure.svg
+Description de l’image : Schéma : 15 846 risques et 2 069 sinistres sont reliés par un identifiant commun pour former une table finale de 2 069 lignes et 12 variables
+Résumé : Contrôler deux bases fictives, risques et sinistres, puis les réunir en SQL dans une table prête pour l’analyse actuarielle.
+---
+Avant de calculer une fréquence ou un coût moyen, il faut des données fiables. Ce projet s’occupe de cette première étape : vérifier deux bases d’assurance automobile, puis les réunir en une seule table.
+
+Les données sont fictives. La base des risques compte 15 846 lignes et 17 colonnes. Celle des sinistres compte 2 069 lignes et 8 colonnes. Tout le travail est fait en SQL, dans Databricks.
+
+## Contrôler les données
+
+- **Les doublons** : chercher les identifiants de risque répétés.
+- **Les valeurs manquantes** : les compter sur les variables importantes.
+- **Les dates** : repérer les contrats qui finiraient avant d’avoir commencé.
+- **Les montants** : chercher les cotisations et les coûts négatifs.
+
+Quatre combinaisons apparaissent deux fois dans les sinistres : même risque, même date, même situation et même nature. Je ne les ai pas supprimées, car d’autres valeurs diffèrent d’une ligne à l’autre. Ce ne sont donc pas forcément des doublons.
+
+## Vérifier avant de réunir
+
+Avant de construire la table finale, une requête compte les sinistres qui ne retrouvent aucun risque.
+
+```
+SELECT
+  COUNT(*) AS total_sinistres,
+  SUM(CASE WHEN r.CLERISQ IS NULL
+      THEN 1 ELSE 0 END) AS sinistres_sans_risque
+FROM sinistres_fic s
+LEFT JOIN (
+  SELECT DISTINCT CLERISQ FROM risques_fic
+) r ON s.CLERISQ = r.CLERISQ;
+```
+
+Résultat : les 2 069 sinistres ont tous un risque correspondant. Aucun n’est perdu au moment de la jointure.
+
+## La table finale
+
+Elle contient une ligne par sinistre et 12 variables : la date et la nature du sinistre, son coût par garantie (bris de glace, vol, dommages), et les caractéristiques du risque comme la marque, l’usage et la zone.
+
+## Une limite à garder en tête
+
+Un même risque peut avoir plusieurs sinistres. Il apparaît alors sur plusieurs lignes, et additionner ses cotisations dans cette table les compterait plusieurs fois.
+
+La suite possible : étudier la fréquence et le coût des sinistres, segmenter le portefeuille, puis construire un modèle et un tableau de bord.
+
+[Voir le code sur GitHub](https://github.com/agbogbe2023456/insurance-analytics-databricks)

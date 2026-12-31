@@ -1,0 +1,49 @@
+Titre : Le prix d’une option, par simulation
+Catégorie : Projet
+Image : pricing-trajectoires.jpg
+Description de l’image : Des trajectoires simulées du prix d’un actif, dont une en orange
+Résumé : Un projet en binôme : estimer le prix d’un call européen par simulation en Python, puis le comparer à la formule de Black-Scholes.
+---
+Un call européen donne le droit d’acheter un actif à un prix fixé d’avance, à une date donnée. Combien vaut ce droit aujourd’hui ?
+
+Ce projet répond de deux façons : avec la formule de Black-Scholes, et en simulant 10 000 évolutions possibles du prix. Il a été réalisé en binôme, pour le cours de pricing des produits dérivés du Master 1 AIMAF, à l’Université de Rouen.
+
+## Le résultat
+
+La simulation donne **10,40**. La formule donne **10,45**.
+
+![Le prix simulé varie beaucoup au début, puis se stabilise près de 10,45, la valeur de Black-Scholes](pricing-convergence.svg)
+
+Au début, le prix estimé bouge beaucoup. Plus on ajoute de simulations, plus il se rapproche de la formule : c’est la loi des grands nombres. Avec 10 000 simulations, la marge d’erreur à 95 % est d’environ 0,29, donc un écart de 0,05 n’a rien d’anormal.
+
+## La méthode
+
+- **Simuler** : faire évoluer le prix de l’actif en 200 petits pas sur un an, avec le schéma d’Euler.
+- **Calculer le gain** : à l’échéance, garder la différence entre le prix de l’actif et le prix d’exercice, ou zéro si elle est négative.
+- **Moyenner** : prendre la moyenne des 10 000 gains, puis la ramener à sa valeur d’aujourd’hui.
+
+L’actif vaut 100 au départ, le prix d’exercice est de 100, le taux de 5 % et la volatilité de 20 %.
+
+## Un extrait du code
+
+```
+for k in range(N):
+    dW = np.sqrt(dt) * np.random.randn()
+    S = S * (1 + r*dt + sigma*dW)
+
+payoff[i] = max(S - K, 0)
+```
+
+## Avant le call, trois exercices
+
+Le projet commence par simuler des lois plus simples et vérifier chaque simulation avec la théorie.
+
+- **Une loi discrète**, avec un intervalle de confiance à 95 % autour de la moyenne.
+- **Une loi à densité triangulaire**, simulée en inversant sa fonction de répartition.
+- **Le minimum de deux lois exponentielles**. La probabilité cherchée vaut 0,4 en théorie, et 0,4002 par simulation.
+
+## Ce que j’en retiens
+
+Une simulation ne donne jamais un prix exact, elle donne une estimation. Il faut la comparer à une valeur connue et regarder sa marge d’erreur avant de lui faire confiance.
+
+[Voir le code et le rapport sur GitHub](https://github.com/agbogbe2023456/pricing-produits-derives)
