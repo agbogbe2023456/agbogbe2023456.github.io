@@ -39,6 +39,7 @@ nav{display:flex;gap:30px}nav a{font-size:16px;padding:10px 0;border-bottom:1px 
 .hero>img{position:absolute;inset:0;height:100%}
 .hero::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,#0d0d0dc4,#0d0d0d33 70%),linear-gradient(0deg,#0d0d0db0,transparent 45%)}
 .hero .in{position:relative;z-index:1;width:100%;padding:clamp(28px,4vw,60px);display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:36px;align-items:end}
+.qui{margin-bottom:clamp(22px,3vw,34px)}.qui b{display:block;font-weight:500;font-size:clamp(24px,2.6vw,32px);line-height:1.2;letter-spacing:-.02em}.qui span{display:block;margin-top:6px;color:#e2dccf}
 .hero h1 em{display:block}.hero .acts{margin-top:30px}.hero .lead{max-width:34em;margin:24px 0 30px;font-size:19px;color:#e2dccf}
 .acts{display:flex;flex-wrap:wrap;gap:12px}.hero .btn:not(.full){background:#1b1a18b3;border-color:#ffffff40}
 .now{background:#1d1b19d9;border:1px solid #ffffff2b;border-radius:22px;padding:22px 24px}
@@ -64,7 +65,7 @@ nav{display:flex;gap:30px}nav a{font-size:16px;padding:10px 0;border-bottom:1px 
 .cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:52px 22px}
 .card{display:block}.card .im{border-radius:24px;overflow:hidden;aspect-ratio:7/5}.card img{height:100%;transition:transform .6s}.card:hover img{transform:scale(1.035)}
 .meta{display:flex;flex-wrap:wrap;align-items:center;gap:2px 12px;font-size:14px;color:var(--soft);margin:18px 0 10px}.meta>*{white-space:nowrap}.meta b{font-weight:500;color:var(--ink)}.meta b.date{font-size:16px}.meta b::after{content:"";display:inline-block;width:18px;height:1px;background:var(--soft);vertical-align:middle;margin-left:12px}
-.apart{margin:0}[data-articles]:not([hidden])+.apart{margin-top:72px;padding-top:56px;border-top:1px solid var(--line)}
+.apart{margin:0}
 .card p{color:var(--soft);font-size:16px;margin-top:10px}.card:hover h3{text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:5px}
 .filters{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:36px}
 .filters button{min-height:44px;padding:0 20px;border-radius:99px;border:1px solid var(--line);background:none;color:inherit;font:400 16px "Inter Tight",system-ui,sans-serif;cursor:pointer}
@@ -132,7 +133,7 @@ nav{display:none;flex-direction:column;gap:0;width:100%;padding-bottom:16px}nav.
 @keyframes recule{from{transform:scale(1.22)}}
 @keyframes fondu{from{opacity:0}}
 .hero>img{animation:recule 7s cubic-bezier(.2,.7,.2,1) both}
-.pret .hero h1 span,.pret .hero h1 em,.pret .hero .lead,.pret .hero .acts,.pret .hero .now{animation:monte 1.2s cubic-bezier(.2,.7,.2,1) both}
+.pret .hero .qui,.pret .hero h1 span,.pret .hero h1 em,.pret .hero .lead,.pret .hero .acts,.pret .hero .now{animation:monte 1.2s cubic-bezier(.2,.7,.2,1) both}
 .hero h1 span{display:inline-block}.pret .hero h1 em{animation-delay:.2s}.pret .hero .lead{animation-delay:.4s}.pret .hero .acts{animation-delay:.55s}.pret .hero .now{animation-delay:.75s}
 .r{opacity:0}.r.on{opacity:1;animation:monte 1s cubic-bezier(.2,.7,.2,1) var(--d,0s) both}.r.bal.on{animation:balaye 1.4s cubic-bezier(.6,0,.2,1) var(--d,0s) both}
 .entre{animation:fondu .6s ease both}.entre .page>h1,.entre .page>.intro,.entre .filters{animation:monte .9s cubic-bezier(.2,.7,.2,1) both}.entre .page>.intro{animation-delay:.12s}.entre .filters{animation-delay:.2s}
@@ -148,14 +149,14 @@ html{scroll-behavior:auto}.hero>img{animation-duration:2s}.card img,.proj,.btn::
 </style></head><body>
 <header><div class="bar"><a class="logo" href="#accueil" data-t="nom"></a>
 <button class="btn" id="menu" aria-expanded="false" aria-controls="nav">Menu</button>
-<nav id="nav" aria-label="Navigation principale"><a href="#a-propos">À propos</a><a href="#projets">Projets</a><a href="#photographie">Photographie</a><a href="#articles">Articles</a><a href="#reflexions">Réflexions</a></nav></div></header>
+<nav id="nav" aria-label="Navigation principale"><a href="#a-propos">À propos</a><a href="#projets">Projets</a><a href="#articles">Articles</a><a href="#photographie">Photographie</a><a href="#reflexions">Réflexions</a></nav></div></header>
 
 <main>
 <div data-view="accueil">
   <section class="hero" id="accueil"><img src="images/accueil.jpg" alt="Crêtes de montagnes au coucher du soleil">
-    <div class="in"><div><h1><span data-t="titre"></span> <em data-t="titre en italique"></em></h1>
+    <div class="in"><div><p class="qui"><b data-t="nom complet"></b><span data-t="formation"></span></p><h1><span data-t="titre"></span> <em data-t="titre en italique"></em></h1>
       <p class="lead" data-t="introduction"></p>
-      <div class="acts"><a class="btn full" href="#projets">Voir les projets</a><a class="btn" href="#photographie">Voir les photos</a></div></div>
+      <div class="acts"><a class="btn full" href="#projets">Voir les projets</a><a class="btn" id="cvhaut" target="_blank" rel="noopener" hidden>Voir mon CV</a><a class="btn" href="#photographie">Voir les photos</a></div></div>
       <aside class="now"><span>En ce moment</span><b data-t="recherche"></b><span data-t="details de la recherche"></span></aside></div>
   </section>
 
@@ -170,11 +171,12 @@ html{scroll-behavior:auto}.hero>img{animation-duration:2s}.card img,.proj,.btn::
 
   <section class="dark" id="projets"><div class="sec wrap"><div class="head"><h2>Des projets pour <em>montrer ma méthode.</em></h2><p class="note" data-t="note des projets"></p></div><div class="projs" id="plist"></div><p class="plus" id="plus" hidden><button class="btn">Voir plus de projets</button></p></div></section>
 
-  <section class="sec wrap"><div data-articles><div class="head"><h2>Les derniers <em>articles.</em></h2><a class="btn" href="#articles">Tous les articles</a></div><div class="cards" id="last"></div></div>
-    <div class="head apart"><h2>Dans une rubrique à part, <em>mes réflexions.</em></h2><a class="btn" href="#reflexions">Lire les réflexions</a></div></section>
+  <section class="sec wrap" data-articles><div class="head"><h2>Les derniers <em>articles.</em></h2><a class="btn" href="#articles">Tous les articles</a></div><div class="cards" id="last"></div></section>
 
   <section class="dark"><div class="sec wrap"><div class="head"><h2>Quelques images, <em>prises en chemin.</em></h2><a class="btn" href="#photographie">Toute la galerie</a></div>
     <a class="duo" id="duo" href="#photographie" aria-label="Ouvrir la galerie"></a></div></section>
+
+  <section class="sec wrap"><div class="head apart"><h2>Dans une rubrique à part, <em>mes réflexions.</em></h2><a class="btn" href="#reflexions">Lire les réflexions</a></div></section>
 </div>
 
 <div data-view="articles" hidden><section class="page wrap"><h1>Petits articles, <em>grandes questions.</em></h1><p class="intro">De petits écrits, à part de mes projets et de mes réflexions.</p>
@@ -228,7 +230,7 @@ if(!tProfil&&location.protocol==='file:')document.querySelector('main').insertAd
 /* Profil */
 const profil=fiche(tProfil);
 $$('[data-t]').forEach(e=>{const v=profil[e.dataset.t];e.textContent=v||'';if(!v)e.hidden=true});
-if(profil.nom)document.title='Portfolio de '+profil.nom;
+if(profil.nom)document.title='Portfolio de '+(profil['nom complet']||profil.nom);
 $('#apropos').innerHTML=enHtml(profil.texte);
 if(profil.portrait)$('.portrait svg').outerHTML=`<img src="${esc(img(profil.portrait))}" alt="Portrait de ${esc(profil.nom)}">`;
 const certifs=fiche(tCertifs),lignes=(certifs.texte||'').split('\n').map(l=>l.split('|').map(x=>x.trim())).filter(l=>l[1]);
@@ -238,8 +240,9 @@ $('#vuecv').onclick=e=>{if(e.target===$('#vuecv')||e.target.closest('button'))$(
 $('#cert').onclick=e=>{if(e.target===$('#cert')||e.target.closest('button'))$('#cert').close()};
 /* L’adresse est écrite « nom (arobase) site (point) com » dans profil.txt pour gêner les robots, puis remise en forme ici */
 const mail=(profil['e-mail']||'').replace(/\s*\(arobase\)\s*/g,'@').replace(/\s*\(point\)\s*/g,'.'),li=profil.linkedin,cv=profil.cv;
-$('#liens').innerHTML=[['E-mail',mail&&`<a href="mailto:${esc(mail)}">${esc(mail)}</a>`],['LinkedIn',li&&`<a href="${esc(lien(li))}">Voir mon profil</a>`],['CV en PDF',cv&&`<a href="documents/${esc(encodeURIComponent(cv))}" target="_blank" rel="noopener" id="voircv">Ouvrir mon CV</a>`],['Localisation',esc(profil.localisation||'')]].filter(([a,b])=>b||a!=='Localisation').map(([a,b])=>`<div><dt>${a}</dt><dd>${b||'À compléter'}</dd></div>`).join('');
-if(cv&&profil['image du cv'])$('#voircv').onclick=e=>{if(e.ctrlKey||e.metaKey||e.shiftKey)return;e.preventDefault();const d=$('#vuecv');d.querySelector('img').src=img(profil['image du cv']);d.querySelector('a').href=$('#voircv').href;d.showModal();d.querySelector('.page').scrollTop=0};
+$('#liens').innerHTML=[['E-mail',mail&&`<a href="mailto:${esc(mail)}">${esc(mail)}</a>`],['LinkedIn',li&&`<a href="${esc(lien(li))}" target="_blank" rel="noopener">Voir mon profil</a>`],['CV en PDF',cv&&`<a href="documents/${esc(encodeURIComponent(cv))}" target="_blank" rel="noopener" id="voircv">Ouvrir mon CV</a>`],['Localisation',esc(profil.localisation||'')]].filter(([a,b])=>b||a!=='Localisation').map(([a,b])=>`<div><dt>${a}</dt><dd>${b||'À compléter'}</dd></div>`).join('');
+if(cv){$('#cvhaut').hidden=false;$('#cvhaut').href=$('#voircv').href}
+if(cv&&profil['image du cv'])$('#cvhaut').onclick=$('#voircv').onclick=e=>{if(e.ctrlKey||e.metaKey||e.shiftKey)return;e.preventDefault();const d=$('#vuecv');d.querySelector('img').src=img(profil['image du cv']);d.querySelector('a').href=$('#voircv').href;d.showModal();d.querySelector('.page').scrollTop=0};
 
 /* Apparition au défilement */
 const calme=!window.IntersectionObserver;
@@ -304,8 +307,8 @@ const go=()=>{const h=ici(),a=[...articles,...reflexions].find(x=>x.lien===h);me
  const avant=$$('[data-view]').find(d=>!d.hidden);
  if(a)lire(a);
  $$('[data-view]').forEach(d=>d.hidden=d.dataset.view!==v);
- /* le contact est crème sous une partie noire (accueil), noir ailleurs */
- $('#contact').classList.toggle('dark',v!=='accueil');
+ /* le contact est noir, sous une page qui finit en crème */
+ $('#contact').classList.add('dark');
  const vue=$(`[data-view=${v}]`);if(!calme&&(vue!==avant||a)){vue.classList.remove('entre');void vue.offsetWidth;vue.classList.add('entre')}
  $$('#nav a').forEach(n=>{const on=n.hash==='#'+(a?(estProjet(a)?'projets':reflexions.includes(a)?'reflexions':'articles'):h);on?n.setAttribute('aria-current','page'):n.removeAttribute('aria-current')});
  const t=['a-propos','projets','contact'].includes(h)&&document.getElementById(h);
