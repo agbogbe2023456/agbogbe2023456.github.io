@@ -3,7 +3,8 @@
 <title>Portfolio de Maimeur Agbogbe</title>
 <!-- Aperçu du lien quand on partage le site (LinkedIn, messages) -->
 <meta property="og:type" content="website"><meta property="og:site_name" content="Portfolio de Maimeur Agbogbe"><meta property="og:title" content="Portfolio de Maimeur Agbogbe"><meta property="og:description" content="Actuariat, data science et photographie : mes projets, mes articles et mes photos."><meta property="og:url" content="https://agbogbe2023456.github.io/"><meta property="og:image" content="https://agbogbe2023456.github.io/images/accueil.jpg">
-<meta name="description" content="Portfolio : actuariat et photographie.">
+<meta name="description" content="Maimeur Agbogbe, étudiant en Master 2 Actuariat à l’Université de Rouen. Projets en assurance, finance quantitative et data science, articles et photographie.">
+<link rel="canonical" href="https://agbogbe2023456.github.io/">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@1&family=Inter+Tight:ital,wght@0,300;0,400;0,500;1,400;1,600&display=swap">
 <style>
 :root{color-scheme:light;--bg:#efebe3;--ink:#151412;--soft:#645f56;--line:#d3cdc1;--dark:#121110;--pale:#f3efe6;--mute:#b3ada1;--dot:#e2572f}
@@ -230,7 +231,7 @@ if(!tProfil&&location.protocol==='file:')document.querySelector('main').insertAd
 /* Profil */
 const profil=fiche(tProfil);
 $$('[data-t]').forEach(e=>{const v=profil[e.dataset.t];e.textContent=v||'';if(!v)e.hidden=true});
-if(profil.nom)document.title='Portfolio de '+(profil['nom complet']||profil.nom);
+const titreSite='Portfolio de '+(profil['nom complet']||profil.nom||'');document.title=titreSite;
 $('#apropos').innerHTML=enHtml(profil.texte);
 if(profil.portrait)$('.portrait svg').outerHTML=`<img src="${esc(img(profil.portrait))}" alt="Portrait de ${esc(profil.nom)}">`;
 const certifs=fiche(tCertifs),lignes=(certifs.texte||'').split('\n').map(l=>l.split('|').map(x=>x.trim())).filter(l=>l[1]);
@@ -302,10 +303,12 @@ const lire=a=>{$('#read').innerHTML=`<div class="read"><a class="back" href="${e
 const menu=o=>{$('#nav').classList.toggle('open',o);$('#menu').setAttribute('aria-expanded',o)};
 $('#menu').onclick=()=>menu(!$('#nav').classList.contains('open'));
 const ici=()=>{try{return decodeURIComponent(location.hash.slice(1))}catch{return ''}};
-const go=()=>{const h=ici(),a=[...articles,...reflexions].find(x=>x.lien===h);menu(false);
+/* les pages comme /alea-en-assurance/ sont cette même page, ouverte sur un article */
+const go=()=>{const h=ici()||document.documentElement.dataset.article||'',a=[...articles,...reflexions].find(x=>x.lien===h);menu(false);
  const v=a?'lecture':h.startsWith('article-')?'articles':h.startsWith('reflexion-')?'reflexions':['articles','reflexions','photographie'].includes(h)?h:'accueil';
  const avant=$$('[data-view]').find(d=>!d.hidden);
  if(a)lire(a);
+ document.title=a?a.titre+' | '+titreSite:titreSite;
  $$('[data-view]').forEach(d=>d.hidden=d.dataset.view!==v);
  /* le contact est noir, sous une page qui finit en crème */
  $('#contact').classList.add('dark');

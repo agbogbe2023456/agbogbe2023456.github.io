@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://agbogbe2023456.github.io/sitemap.xml
