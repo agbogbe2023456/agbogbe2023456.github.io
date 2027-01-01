@@ -1,3 +1,10 @@
+Titre : Assurance-vie : qui en détient en France ?
+Résumé : Comparer la détention d’assurance-vie des ménages selon l’âge, la profession, le niveau de vie et le patrimoine, avec les données de l’INSEE.
+Outils : Python, Pandas, Excel, Power BI
+Image : projet-assurance-vie.svg
+Légende : Écart entre les groupes extrêmes, en points
+Lien : #article-assurance-vie-france
+---
 Titre : Données d’assurance automobile avec Databricks
 Résumé : Contrôler deux bases fictives, risques et sinistres, puis les réunir en SQL dans une table prête pour l’analyse actuarielle.
 Outils : Databricks, SQL, Excel

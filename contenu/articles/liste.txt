@@ -1,5 +1,6 @@
 mortalite-en-assurance.txt
 alea-en-assurance.txt
+assurance-vie-france.txt
 assurance-databricks.txt
 pricing-call.txt
 sinistres-sas.txt

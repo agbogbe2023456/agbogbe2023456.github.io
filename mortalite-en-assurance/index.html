@@ -138,6 +138,7 @@ nav{display:none;flex-direction:column;gap:0;width:100%;padding-bottom:16px}nav.
 .hero h1 span{display:inline-block}.pret .hero h1 em{animation-delay:.2s}.pret .hero .lead{animation-delay:.4s}.pret .hero .acts{animation-delay:.55s}.pret .hero .now{animation-delay:.75s}
 .r{opacity:0}.r.on{opacity:1;animation:monte 1s cubic-bezier(.2,.7,.2,1) var(--d,0s) both}.r.bal.on{animation:balaye 1.4s cubic-bezier(.6,0,.2,1) var(--d,0s) both}
 .entre{animation:fondu .6s ease both}.entre .page>h1,.entre .page>.intro,.entre .filters{animation:monte .9s cubic-bezier(.2,.7,.2,1) both}.entre .page>.intro{animation-delay:.12s}.entre .filters{animation-delay:.2s}
+.zoom{display:block;width:100%;border:0;padding:0;background:none;color:inherit;font:inherit;text-align:left;cursor:zoom-in}.zoom small{display:inline-block;padding:10px 0;font-size:14px;text-decoration:underline;text-underline-offset:4px}#grand .pan{display:block;overflow:auto;max-height:78svh;padding:0;border-radius:12px}#grand .pan img{max-width:none;max-height:none;width:max(100%,1100px);border-radius:0;margin:0}
 dialog[open]{animation:fondu .3s ease}dialog[open]::backdrop{animation:fondu .3s ease}dialog img.change{animation:fondu .35s ease}
 nav a{border:0;background:linear-gradient(currentColor,currentColor) 0 calc(100% - 6px)/0 1px no-repeat;transition:background-size .35s}nav a:hover,nav a[aria-current]{background-size:100% 1px}
 .proj{transition:transform .4s,border-color .4s,background .4s}.duo img{transition:filter .5s}.btn::before{transition:transform .3s}
@@ -198,6 +199,7 @@ html{scroll-behavior:auto}.hero>img{animation-duration:2s}.card img,.proj,.btn::
 
 
 <dialog id="vuecv" aria-label="Mon CV"><div class="page" tabindex="0"><img alt="CV, une page. Le texte est dans le PDF."></div><div><span>Mon CV</span><p class="acts"><a class="btn" target="_blank" rel="noopener">Ouvrir le PDF</a><button class="btn">Fermer</button></p></div></dialog>
+<dialog id="grand" aria-label="Image en grand"><div class="pan" tabindex="0"><img alt=""></div><div><button class="btn">Fermer</button></div></dialog>
 <dialog id="cert" aria-label="Certificat"><img alt=""><div><span></span><button class="btn">Fermer</button></div></dialog>
 
 <script>
@@ -213,7 +215,7 @@ const fiche=t=>{const [tete,...corps]=t.split(/^---+[ \t]*$/m),o={texte:corps.jo
 const img=n=>'images/'+n.split('/').map(encodeURIComponent).join('/');
 const lien=u=>/^(https?:|mailto:|#)/i.test(u)?u:'#';
 const enLigne=s=>esc(s).replace(/ ([:;?!»])/g,'\u00a0$1').replace(/« /g,'«\u00a0')
- .replace(/!\[([^\]]*)\]\(([^)\s]+)\)/g,(_,a,u)=>`<img src="${img(u)}" alt="${a}" loading="lazy">`)
+ .replace(/!\[([^\]]*)\]\(([^)\s]+)\)/g,(_,a,u)=>{const i=`<img src="${img(u)}" alt="${a}" loading="lazy">`;return /\.png$/i.test(u)?`<button class="zoom" type="button">${i}<small>Agrandir l’image</small></button>`:i})
  .replace(/\[([^\]]+)\]\(([^)\s]+)\)/g,(_,a,u)=>`<a href="${lien(u)}">${a}</a>`)
  .replace(/\*\*\*(.+?)\*\*\*/g,'<b class="cle">$1</b>').replace(/\*\*(.+?)\*\*/g,'<strong>$1</strong>').replace(/\*(.+?)\*/g,'<em>$1</em>');
 const enHtml=t=>t.split(/^```.*$/m).map((x,i)=>i%2?`<pre tabindex="0"><code>${esc(x.replace(/^\n|\n$/g,''))}</code></pre>`:enTexte(x)).join('');
@@ -238,6 +240,8 @@ const certifs=fiche(tCertifs),lignes=(certifs.texte||'').split('\n').map(l=>l.sp
 if(lignes.length){$('#certifs').hidden=false;$('#certifs').innerHTML=`<div class="tete"><h3>${enLigne(certifs.titre||'Certifications')}</h3><p>${esc(certifs.note)}</p></div><ul>${lignes.map(l=>`<li><time>${esc(l[0])}</time><div><b>${esc(l[1])}</b><small>${esc(l[2])}</small></div><p>${esc(l[3])}</p>${l[4]?`<button class="voir" data-img="${esc(l[4])}" aria-label="Voir le certificat ${esc(l[1])}">Voir</button>`:''}</li>`).join('')}</ul>`}
 $('#certifs').onclick=e=>{const b=e.target.closest('.voir');if(!b)return;const d=$('#cert'),t=b.closest('li').querySelector('b').textContent;d.querySelector('img').src=img(b.dataset.img);d.querySelector('img').alt='Certificat '+t;d.querySelector('span').textContent=t;d.showModal()};
 $('#vuecv').onclick=e=>{if(e.target===$('#vuecv')||e.target.closest('button'))$('#vuecv').close()};
+$('#read').addEventListener('click',e=>{const b=e.target.closest('.zoom');if(!b)return;const i=b.querySelector('img'),g=$('#grand img');g.src=i.src;g.alt=i.alt;$('#grand').showModal()});
+$('#grand').onclick=e=>{if(e.target===$('#grand')||e.target.closest('button'))$('#grand').close()};
 $('#cert').onclick=e=>{if(e.target===$('#cert')||e.target.closest('button'))$('#cert').close()};
 /* L’adresse est écrite « nom (arobase) site (point) com » dans profil.txt pour gêner les robots, puis remise en forme ici */
 const mail=(profil['e-mail']||'').replace(/\s*\(arobase\)\s*/g,'@').replace(/\s*\(point\)\s*/g,'.'),li=profil.linkedin,cv=profil.cv;

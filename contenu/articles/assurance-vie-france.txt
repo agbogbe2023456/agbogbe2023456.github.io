@@ -1,0 +1,54 @@
+Titre : Assurance-vie : qui en détient en France ?
+Catégorie : Projet
+Image : assurance-vie-ecarts.svg
+Image de partage : assurance-vie-tableau.png
+Description de l’image : Écart entre le taux le plus faible et le taux le plus élevé : patrimoine brut 71,0 points, niveau de vie 52,1, profession 45,8, âge 25,1
+Résumé : Comparer la détention d’assurance-vie des ménages selon l’âge, la profession, le niveau de vie et le patrimoine, avec les données de l’INSEE.
+---
+En France, 41,7 % des ménages détiennent au moins un contrat d’assurance-vie. Ce projet regarde comment ce taux varie d’un groupe de ménages à l’autre.
+
+## La question
+
+Quels facteurs socio-économiques sont associés à la détention d’une assurance-vie ? Quatre dimensions sont comparées :
+
+- l’âge ;
+- la catégorie socioprofessionnelle ;
+- le niveau de vie ;
+- le patrimoine brut.
+
+## Les données
+
+Elles viennent de l’INSEE, enquête Histoire de vie et Patrimoine 2023-2024, pour la France hors Mayotte. Le classeur contient quatre feuilles, une par dimension.
+
+Avec Python et Pandas, j’ai extrait les taux d’assurance-vie et je les ai réunis dans une seule table de 45 lignes et 3 colonnes. Elle a ensuite servi à construire un tableau de bord dans Power BI.
+
+![Tableau de bord Power BI : quatre graphiques et le taux global de 41,7 %](assurance-vie-tableau.png)
+
+Dans le graphique du patrimoine, les barres sont classées par taux. Le groupe « Supérieur au 9e décile » rassemble les trois groupes en centiles affichés à côté de lui : ils se recouvrent.
+
+## Ce que montrent les données
+
+Les écarts les plus marqués apparaissent selon le patrimoine brut, puis selon le niveau de vie.
+
+![Taux de détention selon le patrimoine brut, de 8,3 % sous le premier décile à 76,6 % au-dessus du neuvième](assurance-vie-patrimoine.svg)
+
+- **Patrimoine brut** : de 8,3 % sous le premier décile à 79,3 % entre le 95e et le 99e centile.
+- **Niveau de vie** : de 18,5 % sous le premier décile à 70,6 % au-dessus du neuvième.
+- **Profession** : de 21,8 % chez les inactifs n’ayant jamais travaillé à 67,6 % chez les retraités anciens cadres ou professions libérales.
+- **Âge** : de 25,7 % avant 30 ans à 50,8 % à partir de 70 ans.
+
+![Taux de détention selon l’âge, de 25,7 % avant 30 ans à 50,8 % à partir de 70 ans](assurance-vie-age.svg)
+
+## Pourquoi ne pas faire la moyenne des groupes ?
+
+Le taux global, 41,7 %, est celui publié par l’INSEE pour l’ensemble des ménages. Je ne l’ai pas recalculé : une moyenne simple des groupes serait fausse, car ils n’ont pas tous la même taille.
+
+## Les limites
+
+> Ces résultats décrivent des écarts. Ils ne prouvent pas une cause.
+
+Les données sont regroupées par catégories. Elles ne permettent pas de croiser, par exemple, l’âge et le niveau de vie d’un même ménage.
+
+[Source : INSEE, enquête Histoire de vie et Patrimoine 2023-2024](https://www.insee.fr/fr/statistiques/8736842?sommaire=8736846)
+
+[Voir le projet sur GitHub](https://github.com/agbogbe2023456/assurance-vie-france)
